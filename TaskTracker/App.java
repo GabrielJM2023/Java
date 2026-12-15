@@ -34,8 +34,12 @@ Garantir que todas as funcionalidades sejam implementadas e testadas.
 Limpe seu código e adicione comentários onde necessário.
 
 Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
-*/
-        Opcoes();
+*/  
+        for (int i = 1; i > 0; i++) {
+            Thread.sleep(100);
+            Opcoes();
+        }
+        
     }
 
     public static void Opcoes() throws IOException{        
@@ -45,21 +49,24 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
             files.createNewFile();
             Files.writeString(files.toPath(), "[]");
        };
-
-       System.out.println("Bem-vindo ao Task Tracker CLI!"); 
-       System.out.println("Digite a opção desejada:");
-       System.out.println("1. Adicionar tarefa");
-       System.out.println("2. Atualizar tarefa");
-       System.out.println("3. Excluir tarefa");
-       System.out.println("4. Listar tarefas");
-       System.out.println("5. Listar tarefas concluídas");
-       System.out.println("6. Listar tarefas pendentes");
-       System.out.println("7. Listar tarefas em andamento");
-       System.out.println("8. Marcar tarefa como em andamento");
-       System.out.println("9. Marcar tarefa como concluída");
-       System.out.println("10. Sair");       
-
-       int opcao = scanner.nextInt();
+    System.out.println();
+    System.out.println("+==========================================================+");
+    System.out.println("|                    TASK TRACKER CLI                     |");
+    System.out.println("+==========================================================+");
+    System.out.println("| SISTEMA DE GERENCIAMENTO DE TAREFAS                      |");
+    System.out.println("+----------------------------------------------------------+");
+    System.out.println("| [1] Cadastrar nova tarefa                                |");
+    System.out.println("| [2] Atualizar tarefa                                     |");
+    System.out.println("| [3] Excluir tarefa                                       |");
+    System.out.println("| [4] Listar todas as tarefas                              |");
+    System.out.println("| [5] Listar tarefas concluídas                            |");
+    System.out.println("| [6] Listar tarefas pendentes                             |");
+    System.out.println("| [7] Listar tarefas em andamento                          |");
+    System.out.println("| [8] Encerrar sistema                                     |");
+    System.out.println("+----------------------------------------------------------+");
+    System.out.println("Selecione uma opção:");
+    int opcao = scanner.nextInt();
+    scanner.nextLine(); // Consome o Enter que ficou no buffer após nextInt().
        switch(opcao){
         case 1:
             adicionarTarefa();
@@ -74,25 +81,19 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
             listarTarefas();
             break;
         case 5:
-            System.out.println("Listar tarefas concluídas selecionada.");
+            listarTarefasConcluidas();
             break;
         case 6:
-            System.out.println("Listar tarefas pendentes selecionada.");
+            listarTarefasPendentes();
             break;
         case 7:
-            System.out.println("Listar tarefas em andamento selecionada.");
+            listarTarefasFinalizadas();
             break;
         case 8:
-            System.out.println("Marcar tarefa como em andamento selecionada.");
-            break;
-        case 9:
-            System.out.println("Marcar tarefa como concluída selecionada.");
-            break;
-        case 10:
-            System.out.println("Saindo do Task Tracker CLI. Até logo!");
+            System.out.println("[INFO] Sistema encerrado. Até logo!");
             System.exit(0);
         default:
-            System.out.println("Opção inválida. Por favor, tente novamente.");
+            System.out.println("[ERRO] Opção inválida. Selecione uma opção de 1 a 8.");
             break;        
        }
     };
@@ -119,10 +120,10 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
         jsonContent = jsonContent.substring(0, jsonContent.length() - 1);
         boolean possuiTarefas = !jsonContent.trim().equals("[");
 
-        System.out.println("Digite o título da tarefa:");
+        System.out.println("[NOVA TAREFA] Informe o título/descrição:");
+        String descricao = scanner.nextLine();
         
         long agora = System.currentTimeMillis();
-
         String tarefa = """
                 {
                     "id": %d,
@@ -133,7 +134,7 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
                 }
                 """.formatted(
                     maxId + 1,
-                    scanner.nextLine(),
+                    descricao,
                     Status.PENDENTE,
                     agora,
                     agora
@@ -148,35 +149,35 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
         
         try(FileWriter file = new FileWriter(files, false)){
             file.write(jsonContent);
-            System.out.println("Tarefa adicionada com sucesso!");
+            System.out.println("[SUCESSO] Tarefa cadastrada com sucesso.");
         } catch (IOException e) {
-            System.out.println("Ocorreu um erro ao adicionar a tarefa: " + e.getMessage());
+            System.out.println("[ERRO] Não foi possível cadastrar a tarefa: " + e.getMessage());
         }
     }
-
     
     public static void atualizarTarefa() throws IOException {
         String novaDescricao = null;
         String novoStatus = null;
 
-        System.out.println("Qual tarefa você deseja atualizar? (Digite o ID)");
+        System.out.println("\n+---------------------- ATUALIZAR TAREFA -------------------+");
         listarTarefas();
-
+        System.out.println("[BUSCA] Informe o ID da tarefa que deseja atualizar:");
+        
         long id = Long.parseLong(scanner.nextLine());
 
-        System.out.println("Deseja atualizar a descrição? Sim (S) ou Não (N)");
+        System.out.println("[CONFIRMAÇÃO] Deseja atualizar a descrição? (S/N):");
         String resposta = scanner.nextLine();
 
         if (resposta.equalsIgnoreCase("S")) {
-            System.out.println("Digite a nova descrição:");
+            System.out.println("[EDIÇÃO] Informe a nova descrição:");
             novaDescricao = scanner.nextLine();
         }
 
-        System.out.println("Deseja atualizar o status? Sim (S) ou Não (N)");
+        System.out.println("[CONFIRMAÇÃO] Deseja atualizar o status? (S/N):");
         resposta = scanner.nextLine();
 
         if (resposta.equalsIgnoreCase("S")) {
-            System.out.println("Digite o novo status (P, E ou C):");
+            System.out.println("[EDIÇÃO] Informe o status (P = Pendente, E = Em andamento, C = Concluída):");
             String opcao = scanner.nextLine();
 
             switch (opcao.toUpperCase()) {
@@ -190,7 +191,7 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
                     novoStatus = Status.CONCLUIDA.name();
                     break;
                 default:
-                    System.out.println("Status inválido.");
+                    System.out.println("[ERRO] Status inválido. Nenhuma alteração foi aplicada.");
                     return;
             }
         }
@@ -274,17 +275,18 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
         novoJson.append("]");
 
         if (!encontrouTarefa) {
-            System.out.println("Tarefa não encontrada.");
+            System.out.println("[AVISO] Nenhuma tarefa encontrada com esse ID.");
             return;
         }
 
         Files.writeString(files.toPath(), novoJson.toString());
 
-        System.out.println("Tarefa atualizada com sucesso!");
+        System.out.println("[SUCESSO] Tarefa atualizada com sucesso.");
     }
 
     public static void excluirTarefa()throws IOException {        
-        System.out.println("Qual tarefa você deseja excluir? (Digite o ID)");
+        System.out.println("\n+------------------------ EXCLUIR TAREFA -------------------+");
+        System.out.println("[EXCLUSÃO] Informe o ID da tarefa que deseja excluir:");
         listarTarefas();
 
         long id = Long.parseLong(scanner.nextLine());
@@ -325,19 +327,19 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
         novoJson.append("]");
 
         if (!encontrouTarefa) {
-            System.out.println("Tarefa não encontrada.");
+            System.out.println("[AVISO] Nenhuma tarefa encontrada com esse ID.");
             return;
         }
 
         Files.writeString(files.toPath(), novoJson.toString());
 
-        System.out.println("Tarefa excluída com sucesso!");
+        System.out.println("[SUCESSO] Tarefa excluída com sucesso.");
     }
 
     public static void listarTarefas() throws IOException{
         File files = new File("TaskTracker/tarefas.json");
         if (!files.exists()){
-            System.out.println("Nenhuma tarefa encontrada.");
+            System.out.println("[INFO] Nenhuma tarefa cadastrada no sistema.");
             return;      
         }
 
@@ -355,11 +357,113 @@ Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
             String descricao = matcher.group(2);
             String status = matcher.group(3);
 
-            System.out.println("ID: " + id);
-            System.out.println("Descrição: " + descricao);
-            System.out.println("Status: " + status);
-            System.out.println("----------------------");
+            imprimirTarefa(id, descricao, status);
         }
     }
 
+    public static void listarTarefasConcluidas() throws IOException{        
+        File files = new File("TaskTracker/tarefas.json");
+        if (!files.exists()){           
+            System.out.println("[INFO] Nenhuma tarefa cadastrada no sistema.");
+            return;      
+        }
+
+        String jsonContent = Files.readString(files.toPath());
+
+        Pattern pattern = Pattern.compile(
+            "\"id\"\\s*:\\s*(\\d+).*?\"description\"\\s*:\\s*\"(.*?)\".*?\"status\"\\s*:\\s*\"(.*?)\"",
+            Pattern.DOTALL
+        );
+      
+        Matcher matcher = pattern.matcher(jsonContent);
+        int count = 0;
+        while (matcher.find()) {
+            if (matcher.group(3).equals(Status.CONCLUIDA.name())) {
+                count ++;
+                long id = Long.parseLong(matcher.group(1));
+                String descricao = matcher.group(2);
+                String status = matcher.group(3);
+
+                imprimirTarefa(id, descricao, status);
+            }
+        }
+
+        System.out.println("[RESUMO] Total de tarefas concluídas: " + count);
+        if (count == 0) {
+            System.out.println("[INFO] Nenhuma tarefa concluída encontrada.");
+        }        
+    }
+    public static void listarTarefasPendentes() throws IOException{
+        File files = new File("TaskTracker/tarefas.json");
+        if (!files.exists()){
+            System.out.println("[INFO] Nenhuma tarefa cadastrada no sistema.");
+            return;      
+        }
+
+        String jsonContent = Files.readString(files.toPath());
+
+        Pattern pattern = Pattern.compile(
+            "\"id\"\\s*:\\s*(\\d+).*?\"description\"\\s*:\\s*\"(.*?)\".*?\"status\"\\s*:\\s*\"(.*?)\"",
+            Pattern.DOTALL
+        );
+      
+        Matcher matcher = pattern.matcher(jsonContent);
+        int count = 0;
+        while (matcher.find()) {
+            if (matcher.group(3).equals(Status.PENDENTE.name())) {
+                count ++;
+                long id = Long.parseLong(matcher.group(1));
+                String descricao = matcher.group(2);
+                String status = matcher.group(3);
+
+                imprimirTarefa(id, descricao, status);
+            }
+        }
+
+        System.out.println("[RESUMO] Total de tarefas pendentes: " + count);
+        if (count == 0) {
+            System.out.println("[INFO] Nenhuma tarefa pendente encontrada.");
+        }        
+    }
+
+    public static void listarTarefasFinalizadas() throws IOException{   
+        File files = new File("TaskTracker/tarefas.json");
+        if (!files.exists()){
+            System.out.println("[INFO] Nenhuma tarefa cadastrada no sistema.");
+            return;      
+        }
+
+        String jsonContent = Files.readString(files.toPath());
+
+        Pattern pattern = Pattern.compile(
+            "\"id\"\\s*:\\s*(\\d+).*?\"description\"\\s*:\\s*\"(.*?)\".*?\"status\"\\s*:\\s*\"(.*?)\"",
+            Pattern.DOTALL
+        );
+      
+        Matcher matcher = pattern.matcher(jsonContent);
+        int count = 0;
+        while (matcher.find()) {
+            if (matcher.group(3).equals(Status.PENDENTE.name())) {
+                count ++;
+                long id = Long.parseLong(matcher.group(1));
+                String descricao = matcher.group(2);
+                String status = matcher.group(3);
+
+                imprimirTarefa(id, descricao, status);
+            }
+        }
+
+        System.out.println("[RESUMO] Total de tarefas concluídas: " + count);
+        if (count == 0) {
+            System.out.println("[INFO] Nenhuma tarefa concluída encontrada.");
+        }        
+    }
+
+    private static void imprimirTarefa(long id, String descricao, String status) {
+        System.out.println("+----------------------------------------------------------+");
+        System.out.println("| TAREFA Nº " + id);
+        System.out.println("| Descrição : " + descricao);
+        System.out.println("| Status    : " + status);
+        System.out.println("+----------------------------------------------------------+");
+    }
 }

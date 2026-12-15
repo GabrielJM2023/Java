@@ -4,3 +4,6 @@ Projetos em JAVA
 
 2-https://roadmap.sh/projects/github-user-activity
 -https://github.com/GabrielJM2023/Java/tree/main/GitHubUserActivity
+
+3-https://roadmap.sh/projects/expense-tracker
+-https://github.com/GabrielJM2023/Java/tree/main/ExpenseTracker

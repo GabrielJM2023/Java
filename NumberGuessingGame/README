@@ -1,0 +1,50 @@
+Você deve criar um jogo simples de adivinhação de números, onde o computador seleciona um número aleatoriamente e o usuário precisa adivinhar. O usuário terá um número limitado de tentativas para adivinhar o número. Se o usuário acertar, o jogo termina e ele ganha. Caso contrário, o jogo continua até que o usuário fique sem tentativas.
+
+Requisitos
+É um jogo baseado em linha de comando, portanto, você precisa usar a linha de comando para interagir com o jogo. O jogo deve funcionar da seguinte maneira:
+
+Ao iniciar o jogo, deve aparecer uma mensagem de boas-vindas juntamente com as regras do jogo.
+
+O computador deve selecionar aleatoriamente um número entre 1 e 100.
+
+O usuário deve selecionar o nível de dificuldade (fácil, médio, difícil), o que determinará o número de tentativas que ele terá para adivinhar o número.
+
+O usuário deve poder inserir seu palpite.
+
+Se o palpite do usuário estiver correto, o jogo deverá exibir uma mensagem de parabéns juntamente com o número de tentativas necessárias para adivinhar o número.
+
+Caso o palpite do usuário esteja incorreto, o jogo deverá exibir uma mensagem indicando se o número é maior ou menor que o palpite do usuário.
+
+O jogo deve terminar quando o usuário adivinhar o número correto ou quando suas chances acabarem.
+
+Segue um exemplo da saída do jogo:
+
+texto simples
+
+Welcome to the Number Guessing Game!
+I'm thinking of a number between 1 and 100.
+You have 5 chances to guess the correct number.
+Please select the difficulty level:
+1. Easy (10 chances)
+2. Medium (5 chances)
+3. Hard (3 chances)
+Enter your choice: 2
+Great! You have selected the Medium difficulty level.
+Let's start the game!
+Enter your guess: 50
+Incorrect! The number is less than 50.
+Enter your guess: 25
+Incorrect! The number is greater than 25.
+Enter your guess: 35
+Incorrect! The number is less than 35.
+Enter your guess: 30
+Congratulations! You guessed the correct number in 4 attempts.
+Para tornar o jogo mais interessante, você pode adicionar os seguintes recursos:
+
+Permita que o usuário jogue várias rodadas (ou seja, continue jogando até que ele decida parar). Você pode fazer isso perguntando ao usuário se ele deseja jogar novamente após cada rodada.
+
+Adicione um cronômetro para ver quanto tempo o usuário leva para adivinhar o número.
+
+Implemente um sistema de dicas que forneça pistas ao usuário caso ele fique preso em alguma etapa.
+
+Registre a pontuação máxima do usuário (ou seja, o menor número de tentativas necessárias para adivinhar o número em um nível de dificuldade específico).

@@ -7,3 +7,6 @@ Projetos em JAVA
 
 3-https://roadmap.sh/projects/expense-tracker
 -https://github.com/GabrielJM2023/Java/tree/main/ExpenseTracker
+
+4-https://roadmap.sh/projects/number-guessing-game
+-https://github.com/GabrielJM2023/Java/tree/main/NumberGuessingGame

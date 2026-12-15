@@ -1,0 +1,34 @@
+Neste projeto, você criará uma interface de linha de comando (CLI) simples para obter a atividade recente de um usuário do GitHub e exibi-la no terminal. Este projeto ajudará você a praticar suas habilidades de programação, incluindo o trabalho com APIs, manipulação de dados JSON e a criação de um aplicativo CLI simples.
+
+Requisitos
+O aplicativo deve ser executado a partir da linha de comando, aceitar o nome de usuário do GitHub como argumento, obter o histórico de atividades recentes do usuário usando a API do GitHub e exibi-lo no terminal. O usuário deve ser capaz de:
+
+Forneça o nome de usuário do GitHub como argumento ao executar a CLI.
+
+bash
+
+github-activity <username>
+Recupere a atividade recente do usuário do GitHub especificado usando a API do GitHub. Você pode usar o seguinte endpoint para recuperar a atividade do usuário:
+
+javascript
+
+# https://api.github.com/users/<username>/events
+# Example: https://api.github.com/users/kamranahmedse/events
+Exiba a atividade obtida no terminal.
+
+javascript
+
+Output:
+- Pushed 3 commits to kamranahmedse/developer-roadmap
+- Opened a new issue in kamranahmedse/developer-roadmap
+- Starred kamranahmedse/developer-roadmap
+- ...
+Você pode aprender mais sobre a API do GitHub aqui .
+
+Lide com erros de forma adequada, como nomes de usuário inválidos ou falhas na API.
+
+Utilize a linguagem de programação de sua preferência para desenvolver este projeto.
+
+Não utilize bibliotecas ou frameworks externos para obter a atividade do GitHub.
+
+Se você deseja criar uma versão mais avançada deste projeto, pode considerar adicionar recursos como filtrar a atividade por tipo de evento, exibir a atividade em um formato mais estruturado ou armazenar em cache os dados obtidos para melhorar o desempenho. Você também pode explorar outros endpoints da API do GitHub para obter informações adicionais sobre o usuário ou seus repositórios.

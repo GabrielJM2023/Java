@@ -15,87 +15,66 @@ public class App {
         CONCLUIDA
     }
     public static void main(String[] args) throws Exception {
-/*
-Inicialize um sistema de controle de versão (por exemplo, Git) para gerenciar seu projeto.
-
-Implementando Recursos
-Comece criando uma estrutura básica de CLI para lidar com as entradas do usuário.
-
-Implemente cada funcionalidade uma de cada vez, garantindo que os testes sejam feitos minuciosamente antes de passar para a próxima. Por exemplo, implemente primeiro a funcionalidade de adicionar tarefas, depois a de listar, em seguida a de atualizar, a de marcar como em andamento, etc.
-
-Teste e depuração
-Teste cada funcionalidade individualmente para garantir que funcionem conforme o esperado. Verifique o arquivo JSON para confirmar se as tarefas estão sendo armazenadas corretamente.
-
-Corrija quaisquer problemas que surjam durante o desenvolvimento.
-
-Finalizando o Projeto
-Garantir que todas as funcionalidades sejam implementadas e testadas.
-
-Limpe seu código e adicione comentários onde necessário.
-
-Escreva um bom arquivo readme sobre como usar a sua CLI do Task Tracker.
-*/  
         for (int i = 1; i > 0; i++) {
             Thread.sleep(100);
             Opcoes();
-        }
-        
+        }        
     }
 
     public static void Opcoes() throws IOException{        
-       File files = new File("TaskTracker/tarefas.json");
-       if (!files.exists()) {
+        File files = new File("TaskTracker/tarefas.json");
+        if (!files.exists()) {
             files.getParentFile().mkdirs();
             files.createNewFile();
             Files.writeString(files.toPath(), "[]");
-       };
-    System.out.println();
-    System.out.println("+==========================================================+");
-    System.out.println("|                    TASK TRACKER CLI                     |");
-    System.out.println("+==========================================================+");
-    System.out.println("| SISTEMA DE GERENCIAMENTO DE TAREFAS                      |");
-    System.out.println("+----------------------------------------------------------+");
-    System.out.println("| [1] Cadastrar nova tarefa                                |");
-    System.out.println("| [2] Atualizar tarefa                                     |");
-    System.out.println("| [3] Excluir tarefa                                       |");
-    System.out.println("| [4] Listar todas as tarefas                              |");
-    System.out.println("| [5] Listar tarefas concluídas                            |");
-    System.out.println("| [6] Listar tarefas pendentes                             |");
-    System.out.println("| [7] Listar tarefas em andamento                          |");
-    System.out.println("| [8] Encerrar sistema                                     |");
-    System.out.println("+----------------------------------------------------------+");
-    System.out.println("Selecione uma opção:");
-    int opcao = scanner.nextInt();
-    scanner.nextLine(); // Consome o Enter que ficou no buffer após nextInt().
-       switch(opcao){
-        case 1:
-            adicionarTarefa();
-            break;
-        case 2:
-            atualizarTarefa();
-            break;
-        case 3:
-            excluirTarefa();
-            break;
-        case 4:
-            listarTarefas();
-            break;
-        case 5:
-            listarTarefasConcluidas();
-            break;
-        case 6:
-            listarTarefasPendentes();
-            break;
-        case 7:
-            listarTarefasFinalizadas();
-            break;
-        case 8:
-            System.out.println("[INFO] Sistema encerrado. Até logo!");
-            System.exit(0);
-        default:
-            System.out.println("[ERRO] Opção inválida. Selecione uma opção de 1 a 8.");
-            break;        
-       }
+        };
+        System.out.println();
+        System.out.println("+==========================================================+");
+        System.out.println("|                    TASK TRACKER CLI                      |");
+        System.out.println("+==========================================================+");
+        System.out.println("| SISTEMA DE GERENCIAMENTO DE TAREFAS                      |");
+        System.out.println("+----------------------------------------------------------+");
+        System.out.println("| [1] Cadastrar nova tarefa                                |");
+        System.out.println("| [2] Atualizar tarefa                                     |");
+        System.out.println("| [3] Excluir tarefa                                       |");
+        System.out.println("| [4] Listar todas as tarefas                              |");
+        System.out.println("| [5] Listar tarefas concluídas                            |");
+        System.out.println("| [6] Listar tarefas pendentes                             |");
+        System.out.println("| [7] Listar tarefas em andamento                          |");
+        System.out.println("| [8] Encerrar sistema                                     |");
+        System.out.println("+----------------------------------------------------------+");
+        System.out.println("Selecione uma opção:");
+        int opcao = scanner.nextInt();
+        scanner.nextLine(); // Consome o Enter que ficou no buffer após nextInt().
+        switch(opcao){
+            case 1:
+                adicionarTarefa();
+                break;
+            case 2:
+                atualizarTarefa();
+                break;
+            case 3:
+                excluirTarefa();
+                break;
+            case 4:
+                listarTarefas();
+                break;
+            case 5:
+                listarTarefasConcluidas();
+                break;
+            case 6:
+                listarTarefasPendentes();
+                break;
+            case 7:
+                listarTarefasFinalizadas();
+                break;
+            case 8:
+                System.out.println("[INFO] Sistema encerrado. Até logo!");
+                System.exit(0);
+            default:
+                System.out.println("[ERRO] Opção inválida. Selecione uma opção de 1 a 8.");
+                break;        
+        }
     };
 
     public static void adicionarTarefa() throws IOException{

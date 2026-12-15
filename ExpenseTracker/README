@@ -1,0 +1,55 @@
+Crie um aplicativo simples de controle de despesas para gerenciar suas finanças. O aplicativo deve permitir que os usuários adicionem, excluam e visualizem suas despesas, além de fornecer um resumo delas.
+
+Requisitos
+O aplicativo deve ser executado a partir da linha de comando e deve possuir as seguintes funcionalidades:
+
+Os usuários podem adicionar uma despesa com uma descrição e um valor.
+
+Os usuários podem atualizar uma despesa.
+
+Os usuários podem excluir uma despesa.
+
+Os usuários podem visualizar todas as despesas.
+
+Os usuários podem visualizar um resumo de todas as despesas.
+
+Os usuários podem visualizar um resumo das despesas de um mês específico (do ano corrente).
+
+Aqui estão alguns recursos adicionais que você pode adicionar ao aplicativo:
+
+Adicione categorias de despesas e permita que os usuários filtrem as despesas por categoria.
+
+Permitir que os usuários definam um orçamento para cada mês e exibir um aviso quando o usuário ultrapassar o orçamento.
+
+Permitir que os usuários exportem as despesas para um arquivo CSV.
+
+A lista de comandos e seus respectivos resultados esperados é apresentada abaixo:
+
+bash
+
+$ expense-tracker add --description "Lunch" --amount 20
+# Expense added successfully (ID: 1)
+$ expense-tracker add --description "Dinner" --amount 10
+# Expense added successfully (ID: 2)
+$ expense-tracker list
+# ID  Date       Description  Amount
+# 1   2024-08-06  Lunch        $20
+# 2   2024-08-06  Dinner       $10
+$ expense-tracker summary
+# Total expenses: $30
+$ expense-tracker delete --id 2
+# Expense deleted successfully
+$ expense-tracker summary
+# Total expenses: $20
+$ expense-tracker summary --month 8
+# Total expenses for August: $20
+Implementação
+Você pode implementar a aplicação usando qualquer linguagem de programação de sua escolha. Aqui estão algumas sugestões:
+
+Utilize qualquer linguagem de programação para qualquer módulo disponível para analisar argumentos de comando (por exemplo, Python com o `parse` argparse, Node.js com o `parse`, commanderetc.).
+
+Utilize um arquivo de texto simples para armazenar os dados de despesas. Você pode usar JSON, CSV ou qualquer outro formato para armazenar os dados.
+
+Adicionar tratamento de erros para lidar com entradas inválidas e casos extremos (por exemplo, valores negativos, IDs de despesas inexistentes, etc.).
+
+Utilize funções para modularizar o código e facilitar os testes e a manutenção.
